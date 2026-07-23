@@ -1,7 +1,10 @@
 package utilities;
 
+import baseclass.BaseClassTest;
 import com.aventstack.extentreports.*;
 import org.testng.*;
+
+import java.io.IOException;
 
 public class ExtentListener implements ITestListener {
 
@@ -26,8 +29,21 @@ public class ExtentListener implements ITestListener {
 
     @Override
     public void onTestFailure(ITestResult result) {
+        try {
+            BaseClassTest base = (BaseClassTest) result.getInstance();
+            String screenshotPath =
+                    base.captureScreenshot(
+                            result.getMethod().getMethodName());
 
-        test.fail(result.getThrowable());
+            test.fail(result.getThrowable());
+
+            test.addScreenCaptureFromPath(screenshotPath);
+        } catch (IOException e) {
+
+            e.printStackTrace();
+        }
+
+
     }
 
     @Override

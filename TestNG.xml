@@ -11,6 +11,7 @@
         <classes>
             <class name="test.SearchTest"/>
             <class name="test.WomenClothingLinkTest"/>
+
         </classes>
 
     </test>
